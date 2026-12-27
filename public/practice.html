@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Board</title>
+  <link rel="stylesheet" href="/practice.css">
+  <script src="/practice.js" defer></script>
+</head>
+<body>
+  <main class="board">
+    <div class="board-mark" aria-hidden="true">▤</div>
+    <h1>Task Board</h1>
+    <p class="intro">A tiny app to test your Playwright skills.</p>
+    <form id="task-form">
+      <label class="sr-only" for="new-task">New task</label>
+      <input id="new-task" name="task" placeholder="Add a new task…" required maxlength="100" autocomplete="off">
+      <button class="add" type="submit">Add task</button>
+    </form>
+    <ul id="tasks" aria-label="Tasks"></ul>
+    <div class="board-footer">
+      <span id="task-count" aria-live="polite"></span>
+      <button type="button" id="clear">Clear completed</button>
+    </div>
+    <details>
+      <summary>More practice controls</summary>
+      <div class="controls">
+        <label>Priority <select id="priority"><option value="normal">Normal</option><option value="high">High</option></select></label>
+        <button type="button" id="theme">Toggle theme</button>
+        <button type="button" id="sync">Sync tasks</button>
+        <button type="button" id="import">Import tasks</button>
+      </div>
+      <p id="sync-status" role="status"></p>
+      <iframe src="/practice-frame.html" title="Notes"></iframe>
+    </details>
+  </main>
+</body>
+</html>

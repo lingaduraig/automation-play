@@ -1,0 +1,477 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An eight-week, hands-on Playwright learning roadmap for Selenium experts, from a first test to CI and migration.">
+<title>Playwright from Zero to Hero</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f7f8f3;
+    --white: #fff;
+    --ink: #192a25;
+    --muted: #475b54;
+    --line: #d6dfd8;
+    --accent: #166447;
+    --hero: #102e26;
+    --hero-text: #e2eee5;
+    --lime: #daefab;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: 1.5rem; }
+  body { margin: 0; font: 1rem/1.65 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+  a { color: var(--accent); text-underline-offset: .18em; }
+  a:hover { text-decoration-thickness: .14em; }
+  button, input { font: inherit; }
+  :focus-visible { outline: 3px solid #b64b14; outline-offset: 4px; }
+  button { cursor: pointer; }
+  .wrap { width: min(100% - 3rem, 76rem); margin-inline: auto; }
+  .skip-link { position: absolute; inset-inline-start: 1rem; inset-block-start: 1rem; padding: .5rem 1rem; background: var(--white); transform: translateY(-200%); z-index: 2; }
+  .skip-link:focus { transform: none; }
+  .topbar { border-bottom: 1px solid var(--line); }
+  .topbar .wrap { min-height: 4.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand { font-weight: 750; letter-spacing: -.025em; }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+  .actions a, .actions button { color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: .45rem; padding: .35rem .75rem; font-size: .875rem; text-decoration: none; }
+  .actions a:hover, .actions button:hover { border-color: var(--accent); }
+  [hidden] { display: none !important; }
+  .hero { background: radial-gradient(ellipse at 88% 5%, #255740, transparent 59%), var(--hero); color: var(--white); }
+  .hero .wrap { min-height: 21rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(15.5rem, 20rem); gap: 3rem; align-items: center; padding-block: 3rem; }
+  h1, h2, h3 { line-height: 1.14; letter-spacing: -.04em; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 5.7vw, 5rem); max-width: 13ch; margin: 0; }
+  .hero p { font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 51ch; color: var(--hero-text); margin: 1rem 0 1.4rem; }
+  .start { display: inline-block; background: var(--lime); color: #163327; border-radius: .45rem; padding: .55rem .9rem; font-weight: 750; text-decoration: none; }
+  .start:hover { background: #ebf9ce; }
+  .progress-card { padding: 1.2rem 1.35rem; border: 1px solid #6b8c76; border-radius: 1rem; background: #12362b; }
+  .progress-card h2 { font-size: 1rem; margin: 0 0 .6rem; letter-spacing: 0; }
+  .progress-card p { font-size: .92rem; margin: .4rem 0 0; }
+  progress { display: block; width: 100%; height: .65rem; appearance: none; border: 0; border-radius: 1rem; overflow: hidden; background: #456152; color: var(--lime); }
+  progress::-webkit-progress-bar { background: #456152; }
+  progress::-webkit-progress-value { background: var(--lime); }
+  progress::-moz-progress-bar { background: var(--lime); }
+  .layout { display: grid; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-block: 2.25rem 4rem; }
+  .contents { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; }
+  .contents h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .09em; margin: 0 0 .55rem; color: var(--muted); }
+  .contents ul { list-style: none; margin: 0; padding: 0 0 0 .85rem; border-left: 1px solid var(--line); }
+  .contents a { display: block; padding: .23rem .25rem; color: var(--muted); font-size: .9rem; text-decoration: none; line-height: 1.35; }
+  .contents a:hover, .contents a:focus-visible { color: var(--accent); text-decoration: underline; }
+  main { min-width: 0; }
+  main section { padding: 1.85rem 0; border-top: 1px solid var(--line); }
+  main section:first-child { border-top: 0; padding-top: 0; }
+  main h2 { font-size: clamp(1.55rem, 3.5vw, 2.2rem); margin: 0 0 .8rem; }
+  main p { margin: .8rem 0; }
+  main section > :last-child { margin-bottom: 0; }
+  main ul { padding-inline-start: 1.3rem; }
+  main li + li { margin-top: .4rem; }
+  main code { font-family: var(--mono); font-size: .9em; }
+  :not(pre) > code { padding: .09em .3em; border-radius: .25rem; background: #e7efe7; overflow-wrap: anywhere; }
+  pre { margin: 1rem 0; padding: .95rem 1.1rem; border-radius: .7rem; overflow: auto; color: #e7f3e8; background: #142e27; border: 1px solid #234739; line-height: 1.55; tab-size: 2; }
+  .table-scroll { margin: 1rem 0; overflow-x: auto; border: 1px solid var(--line); border-radius: .7rem; background: var(--white); }
+  table { width: 100%; min-width: 32rem; border-collapse: collapse; text-align: start; font-size: .93rem; }
+  th, td { text-align: start; padding: .62rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #e7efe6; color: #294539; }
+  tr:last-child td { border-bottom: 0; }
+  ul.checklist { list-style: none; padding: 0; }
+  .checklist label { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: .65rem; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .55rem; background: #edf4e9; }
+  .checklist input { width: 1.15rem; height: 1.15rem; margin: .22rem 0 0; accent-color: var(--accent); }
+  .checklist label:has(input:enabled) { cursor: pointer; }
+  .checklist label:has(input:checked) { border-color: #84a48d; background: #e7f0e4; }
+  @media (max-width: 54rem) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 2.15rem; }
+    .contents { position: static; max-height: none; }
+    .contents ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .1rem .8rem; }
+  }
+  @media (max-width: 43rem) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; min-height: auto; padding-block: 2.4rem; }
+    .progress-card { width: min(100%, 22rem); }
+  }
+  @media (max-width: 27rem) {
+    .wrap { width: calc(100% - 2rem); }
+    .topbar .wrap { flex-wrap: wrap; padding-block: .65rem; gap: .4rem; }
+    .contents ul { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media print {
+    body, .hero, .checklist label, pre, th, :not(pre) > code { color: #111; background: white; }
+    body { font-size: 10pt; }
+    .topbar, .contents, .skip-link, .start, .progress-card { display: none !important; }
+    .wrap { width: 100%; }
+    .hero .wrap, .layout { display: block; min-height: 0; padding: 0; }
+    .hero p { color: #111; max-width: none; margin-bottom: 1rem; }
+    h1 { font-size: 27pt; max-width: none; }
+    main h2 { font-size: 17pt; break-after: avoid; }
+    main section { padding: .8rem 0; }
+    pre { border-color: #bbb; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
+    .table-scroll { overflow: visible; }
+    table { min-width: 0; }
+    tr, .checklist li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#roadmap">Skip to the roadmap</a>
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">Playwright learning roadmap</span>
+    <div class="actions">
+      <a href="playwright-learning-roadmap.md">Markdown</a>
+      <button id="print-roadmap" type="button" hidden>Print</button>
+    </div>
+  </div>
+</header>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Playwright from Zero to Hero</h1>
+<p>An eight-week learning path for a Selenium expert starting with Playwright. You’ll write your first test on day one, then build, debug, and run a maintainable suite in CI.</p>
+      <a class="start" href="#day-one-setup">Start day one</a>
+    </div>
+    <aside class="progress-card" aria-labelledby="progress-heading" hidden>
+      <h2 id="progress-heading">Weekly progress</h2>
+      <progress id="weekly-progress" aria-labelledby="progress-heading"></progress>
+      <p id="progress-status" role="status"></p>
+      <p id="storage-status" hidden>Progress is available for this session.</p>
+    </aside>
+  </div>
+</div>
+<div class="wrap layout">
+  <nav class="contents" aria-labelledby="contents-heading">
+    <h2 id="contents-heading">On this page</h2>
+    <ul>
+      <li><a href="#how-to-use-this-plan">How to use this plan</a></li>
+      <li><a href="#day-one-setup">Day one setup</a></li>
+      <li><a href="#selenium-to-playwright-cheat-sheet">Selenium to Playwright cheat sheet</a></li>
+      <li><a href="#week-1-typescript-and-playwright-fundamentals">Week 1 · Fundamentals</a></li>
+      <li><a href="#week-2-locators-assertions-and-timing">Week 2 · Locators and timing</a></li>
+      <li><a href="#week-3-browser-contexts-pages-and-debugging">Week 3 · Debugging</a></li>
+      <li><a href="#week-4-fixtures-page-objects-and-authentication">Week 4 · Fixtures and auth</a></li>
+      <li><a href="#week-5-api-setup-and-network-mocking">Week 5 · API and mocking</a></li>
+      <li><a href="#week-6-browser-projects-parallelism-and-flake-triage">Week 6 · Parallel runs</a></li>
+      <li><a href="#week-7-ci-reports-and-sharding">Week 7 · CI and reports</a></li>
+      <li><a href="#week-8-capstone-and-selenium-migration">Week 8 · Capstone</a></li>
+      <li><a href="#capstone-acceptance-checklist">Capstone acceptance checklist</a></li>
+      <li><a href="#after-the-core-path">After the core path</a></li>
+    </ul>
+  </nav>
+  <main id="roadmap" tabindex="-1">
+    <section aria-labelledby="how-to-use-this-plan">
+<h2 id="how-to-use-this-plan">How to use this plan</h2>
+<ul>
+<li>Follow the <strong>TypeScript and Playwright Test</strong> track. Your Selenium experience covers browser automation fundamentals, so spend your language practice on <code>async</code>/<code>await</code>, modules, and types. If your team requires Java, reuse the browser, locator, and synchronization exercises with Playwright Java and your Java test runner. Follow the TypeScript track for the Playwright Test runner examples. <a href="https://playwright.dev/java/docs/intro">Playwright Java</a></li>
+<li>Budget <strong>5–7 hours a week</strong>. Read and run a small example, build the lab from memory, then run the exit check. When you can explain a failure and reproduce the fix, move on.</li>
+<li>Use the self-contained test below on day one and TodoMVC for the locator labs. By week 4, pick a local or test application you control with login, a create/edit/delete workflow, and a JSON API. A small task tracker is enough for the authentication, API, and capstone labs. <a href="https://demo.playwright.dev/todomvc/">TodoMVC practice app</a></li>
+</ul>
+<div class="table-scroll" role="region" aria-labelledby="how-to-use-this-plan" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>TypeScript essentials and first tests</td>
+<td>Three passing tests, including one you wrote from scratch</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Locators, assertions, and timing</td>
+<td>A TodoMVC suite that handles dynamic content</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Browser state and debugging</td>
+<td>A trace-backed diagnosis and a multi-page test</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Fixtures, page objects, and authentication</td>
+<td>An isolated suite with reusable test setup</td>
+</tr>
+<tr>
+<td>5</td>
+<td>API setup and network mocking</td>
+<td>A real API-to-UI check and a simulated error case</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Projects, parallelism, and flake triage</td>
+<td>A cross-browser suite with repeatable parallel runs</td>
+</tr>
+<tr>
+<td>7</td>
+<td>CI, reports, and sharding</td>
+<td>A pull-request job that uploads failure artifacts</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Capstone and Selenium migration</td>
+<td>A documented suite and a representative migration pilot</td>
+</tr>
+</tbody></table>
+</div>
+</section>
+
+<section aria-labelledby="day-one-setup">
+<h2 id="day-one-setup">Day one setup</h2>
+<p>Use a supported Node.js release, npm, and an editor. Run these PowerShell commands from the folder where you want to keep a new practice project. When prompted, select <strong>TypeScript</strong>, keep the default <code>tests</code> folder, and accept browser installation. If you skip browser installation during setup, run <code>npx playwright install</code>. <a href="https://playwright.dev/docs/intro">Official installation guide</a></p>
+<pre tabindex="0" aria-label="powershell example"><code class="language-powershell">node --version
+npm --version
+New-Item -ItemType Directory -Path playwright-practice
+Set-Location playwright-practice
+npm init playwright@latest
+</code></pre>
+<p>Create <code>tests/save-status.spec.ts</code>. This example uses an inline page so you can run it without a web server or an internet connection once the tools are installed.</p>
+<pre tabindex="0" aria-label="typescript example"><code class="language-typescript">import { expect, test } from &#39;@playwright/test&#39;;
+
+test(&#39;shows a confirmation after saving&#39;, async ({ page }) =&gt; {
+  await page.setContent(`
+    &lt;button type=&quot;button&quot;&gt;Save&lt;/button&gt;
+    &lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
+    &lt;script&gt;
+      document.querySelector(&#39;button&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+        setTimeout(() =&gt; {
+          document.querySelector(&#39;[role=&quot;status&quot;]&#39;).textContent = &#39;Saved&#39;;
+        }, 250);
+      });
+    &lt;/script&gt;
+  `);
+
+  await page.getByRole(&#39;button&#39;, { name: &#39;Save&#39; }).click();
+  await expect(page.getByRole(&#39;status&#39;)).toHaveText(&#39;Saved&#39;);
+});
+</code></pre>
+<pre tabindex="0" aria-label="powershell example"><code class="language-powershell">npx playwright test tests/save-status.spec.ts --project=chromium
+npx playwright test tests/save-status.spec.ts --project=chromium --debug
+npx playwright test --ui
+</code></pre>
+<p>Increase the simulated delay from 250 ms to 600 ms and rerun. Then change the expected message to <code>Published</code>, inspect the mismatch in the failure output, and restore the expectation. The click waits for the button to be actionable. The assertion independently retries until the status reads <code>Saved</code> or its timeout expires. <a href="https://playwright.dev/docs/actionability">Auto-waiting</a>, <a href="https://playwright.dev/docs/test-assertions">Assertions</a></p>
+</section>
+
+<section aria-labelledby="selenium-to-playwright-cheat-sheet">
+<h2 id="selenium-to-playwright-cheat-sheet">Selenium to Playwright cheat sheet</h2>
+<div class="table-scroll" role="region" aria-labelledby="selenium-to-playwright-cheat-sheet" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Selenium habit</th>
+<th>Playwright equivalent</th>
+<th>What to practice</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start a WebDriver session in setup</td>
+<td>The <code>page</code> fixture supplies a page in an isolated context</td>
+<td>Understand how the browser, context, and page relate</td>
+</tr>
+<tr>
+<td>Find and store a <code>WebElement</code></td>
+<td>Store a <code>Locator</code>, such as <code>page.getByRole(&#39;button&#39;, { name: &#39;Save&#39; })</code></td>
+<td>Observe how a locator resolves again when the UI rerenders</td>
+</tr>
+<tr>
+<td>Wait for a clickable element</td>
+<td>Call <code>await locator.click()</code></td>
+<td>Use the action’s built-in checks and verify the outcome with an assertion</td>
+</tr>
+<tr>
+<td>Read text and compare it once</td>
+<td>Use <code>await expect(locator).toHaveText(...)</code></td>
+<td>Choose retrying locator assertions for asynchronous UI changes</td>
+</tr>
+<tr>
+<td>Switch to a frame or window</td>
+<td>Use <code>frameLocator()</code> or capture a <code>popup</code> event</td>
+<td>Work with the returned frame locator or page directly</td>
+</tr>
+<tr>
+<td>Build shared setup around base test classes</td>
+<td>Compose <code>test.extend()</code> fixtures and small page objects</td>
+<td>Match the lifetime of each fixture to the resource it manages</td>
+</tr>
+<tr>
+<td>Configure a browser matrix</td>
+<td>Define Playwright Test projects</td>
+<td>Select one project locally and run the required projects in CI</td>
+</tr>
+</tbody></table>
+</div>
+<p><a href="https://playwright.dev/docs/locators">Locators</a>, <a href="https://playwright.dev/docs/browser-contexts">Isolation</a>, <a href="https://playwright.dev/docs/pages">Pages and popups</a>, <a href="https://playwright.dev/docs/test-fixtures">Fixtures</a>, <a href="https://playwright.dev/docs/test-projects">Projects</a></p>
+</section>
+
+<section aria-labelledby="week-1-typescript-and-playwright-fundamentals">
+<h2 id="week-1-typescript-and-playwright-fundamentals">Week 1 · TypeScript and Playwright fundamentals</h2>
+<p><strong>Learn.</strong> Practice <code>const</code>, functions, arrays, object destructuring, imports, basic types, and <code>async</code>/<code>await</code>. In your generated project, find the config, spec folder, and <code>test</code> and <code>expect</code> imports. Learn when to use browser automation APIs and when to use Playwright Test runner features such as fixtures and reporting.</p>
+<p><strong>Lab.</strong> Run the starter test and write two variations. Cover a button becoming enabled after valid input and a validation message after invalid input. Use the runner’s filename filter, <code>--headed</code>, and <code>--ui</code>. If you use codegen for a quick start, review its locators and add assertions that verify behavior.</p>
+<ul class="checklist">
+<li><label><input id="week-1-complete" type="checkbox" disabled data-week="week-1"><span><strong>Exit check.</strong> Run three tests from the CLI, including one variation you wrote from a blank file without codegen. Explain why the actions and retrying assertions are awaited.</span></label></li>
+</ul>
+<p><a href="https://playwright.dev/docs/writing-tests">Writing tests</a>, <a href="https://playwright.dev/docs/test-typescript">TypeScript</a>, <a href="https://playwright.dev/docs/codegen">Test generator</a></p>
+</section>
+
+<section aria-labelledby="week-2-locators-assertions-and-timing">
+<h2 id="week-2-locators-assertions-and-timing">Week 2 · Locators, assertions, and timing</h2>
+<p><strong>Learn.</strong> Use role and accessible name for controls, label for form fields, and a stable test ID when there is no good user-facing selector. Scope ambiguous matches to a relevant region or list item. Learn locator strictness and the difference between actionability and assertion retries.</p>
+<p><strong>Lab.</strong> In TodoMVC, add two named items, complete one, filter the list, and clear completed items. Scope the action to the row named in the test. Extend the day-one example so the button or status appears late and the test synchronizes with the UI.</p>
+<ul class="checklist">
+<li><label><input id="week-2-complete" type="checkbox" disabled data-week="week-2"><span><strong>Exit check.</strong> The tests pass with a deliberate UI delay and no fixed sleeps. Introduce a duplicate match, reproduce the strictness error, and fix it by scoping the locator.</span></label></li>
+</ul>
+<p><a href="https://playwright.dev/docs/locators">Locators</a>, <a href="https://playwright.dev/docs/actionability">Auto-waiting</a>, <a href="https://playwright.dev/docs/best-practices">Best practices</a></p>
+</section>
+
+<section aria-labelledby="week-3-browser-contexts-pages-and-debugging">
+<h2 id="week-3-browser-contexts-pages-and-debugging">Week 3 · Browser contexts, pages, and debugging</h2>
+<p><strong>Learn.</strong> Understand cookies and storage at the browser-context level and the role of the built-in <code>page</code> and <code>context</code> fixtures. Use Inspector, UI Mode, HTML reports, and Trace Viewer. For a popup, download, or response, register the event wait before the action that triggers it.</p>
+<p><strong>Lab.</strong> Exercise a popup and one iframe or download on a local page. Use two contexts to demonstrate session isolation. Introduce a failed assertion, capture a trace with <code>npx playwright test --project=chromium --trace on</code>, and inspect its action log, DOM snapshot, and network activity. Open the HTML report with <code>npx playwright show-report</code> when the HTML reporter is enabled.</p>
+<ul class="checklist">
+<li><label><input id="week-3-complete" type="checkbox" disabled data-week="week-3"><span><strong>Exit check.</strong> From a saved trace, identify the failing action and show the evidence for your diagnosis. Demonstrate that your popup or download test passes across repeated runs.</span></label></li>
+</ul>
+<p><a href="https://playwright.dev/docs/pages">Pages and popups</a>, <a href="https://playwright.dev/docs/frames">Frames</a>, <a href="https://playwright.dev/docs/downloads">Downloads</a>, <a href="https://playwright.dev/docs/trace-viewer">Trace Viewer</a></p>
+</section>
+
+<section aria-labelledby="week-4-fixtures-page-objects-and-authentication">
+<h2 id="week-4-fixtures-page-objects-and-authentication">Week 4 · Fixtures, page objects, and authentication</h2>
+<p><strong>Learn.</strong> Distinguish test-scoped and worker-scoped fixtures. Add a page object when several tests share an interaction. Use a setup project for reusable <code>storageState</code>, and keep saved authentication state and credentials out of source control. Use a shared account only for cases that can safely run against it in parallel. Allocate separate accounts or data for state-changing cases.</p>
+<p><strong>Lab.</strong> Extract repeated interactions into one page object and expose it with a typed fixture. Against an app you control, create an authenticated setup project and verify that an authenticated test and a logged-out test can each run alone. Add cleanup for any test-created records.</p>
+<ul class="checklist">
+<li><label><input id="week-4-complete" type="checkbox" disabled data-week="week-4"><span><strong>Exit check.</strong> Run the same files together and independently. Verify that the logged-out case stays logged out, each state-changing case owns its data, and auth state is ignored by Git.</span></label></li>
+</ul>
+<p><a href="https://playwright.dev/docs/test-fixtures">Fixtures</a>, <a href="https://playwright.dev/docs/pom">Page objects</a>, <a href="https://playwright.dev/docs/auth">Authentication</a></p>
+</section>
+
+<section aria-labelledby="week-5-api-setup-and-network-mocking">
+<h2 id="week-5-api-setup-and-network-mocking">Week 5 · API setup and network mocking</h2>
+<p><strong>Learn.</strong> Use the <code>request</code> fixture for HTTP calls and API assertions. Use <code>page.route()</code> or <code>context.route()</code> before navigation or the triggering action when you need controlled browser responses. For a local app, configure <code>baseURL</code> and let <code>webServer</code> start it for the suite.</p>
+<p><strong>Lab.</strong> Create a uniquely named task by API, assert its status and payload, verify it in the UI, and clean it up through a fixture or teardown that runs even after an assertion fails. Write a second test that fulfills a route with a <code>500</code> response and checks that the app shows its error or recovery UI. Confirm that the targeted request reached the mock.</p>
+<ul class="checklist">
+<li><label><input id="week-5-complete" type="checkbox" disabled data-week="week-5"><span><strong>Exit check.</strong> Demonstrate one test that reaches the real backend and one that exercises a controlled failure. Explain which regressions each test can catch.</span></label></li>
+</ul>
+<p><a href="https://playwright.dev/docs/api-testing">API testing</a>, <a href="https://playwright.dev/docs/mock">Mock APIs</a>, <a href="https://playwright.dev/docs/test-webserver">Web server configuration</a></p>
+</section>
+
+<section aria-labelledby="week-6-browser-projects-parallelism-and-flake-triage">
+<h2 id="week-6-browser-projects-parallelism-and-flake-triage">Week 6 · Browser projects, parallelism, and flake triage</h2>
+<p><strong>Learn.</strong> Use Chromium, Firefox, and WebKit projects, then consider a mobile emulation project where the product needs it. Understand workers, file-level parallelism, <code>fullyParallel</code>, retries, and timeouts. Worker isolation and data isolation are separate concerns. A retry can supply evidence of a flaky test, so investigate the first failure in the report and trace.</p>
+<p><strong>Lab.</strong> Run the smoke suite on all three browser projects. Stress the existing files with the command below. Compare with <code>--workers=1</code> if a failure points to shared data. Add <code>@smoke</code> tags for cases you want to select with <code>--grep @smoke</code>.</p>
+<pre tabindex="0" aria-label="powershell example"><code class="language-powershell">npx playwright test --project=chromium --workers=2 --repeat-each=5 --retries=0
+</code></pre>
+<ul class="checklist">
+<li><label><input id="week-6-complete" type="checkbox" disabled data-week="week-6"><span><strong>Exit check.</strong> Complete five iterations with zero failures on Chromium and one clean smoke run across the three projects. Explain any intentional browser-specific coverage or known exception.</span></label></li>
+</ul>
+<p><a href="https://playwright.dev/docs/test-projects">Projects</a>, <a href="https://playwright.dev/docs/test-parallel">Parallelism</a>, <a href="https://playwright.dev/docs/test-retries">Retries</a>, <a href="https://playwright.dev/docs/test-cli">Command line</a></p>
+</section>
+
+<section aria-labelledby="week-7-ci-reports-and-sharding">
+<h2 id="week-7-ci-reports-and-sharding">Week 7 · CI, reports, and sharding</h2>
+<p><strong>Learn.</strong> On a supported Linux runner, install dependencies with <code>npm ci</code>, install project browsers and OS dependencies with <code>npx playwright install --with-deps</code>, then run <code>npx playwright test</code>. Commit the lockfile. Configure the HTML reporter and choose when to keep traces, such as <code>trace: &#39;retain-on-failure&#39;</code> for a small suite. Store credentials in the CI secret store and limit access to artifacts that may contain test data.</p>
+<p><strong>Lab.</strong> Add a pull-request job in your CI system. Run the smoke tests on PRs and use a separate job for the broader browser matrix if needed. Upload the HTML report and trace output even when tests fail. Force one assertion failure, download the artifact, diagnose it, then revert the failure. As a stretch exercise, split a growing suite across <code>--shard=1/2</code> and <code>--shard=2/2</code> in separate jobs and merge their blob reports.</p>
+<ul class="checklist">
+<li><label><input id="week-7-complete" type="checkbox" disabled data-week="week-7"><span><strong>Exit check.</strong> A clean checkout runs in CI, a failed test makes the job fail, and another developer can download the report and locate its trace.</span></label></li>
+</ul>
+<p><a href="https://playwright.dev/docs/ci">Continuous integration</a>, <a href="https://playwright.dev/docs/test-reporters">Reporters</a>, <a href="https://playwright.dev/docs/test-sharding">Sharding and merged reports</a></p>
+</section>
+
+<section aria-labelledby="week-8-capstone-and-selenium-migration">
+<h2 id="week-8-capstone-and-selenium-migration">Week 8 · Capstone and Selenium migration</h2>
+<p><strong>Build.</strong> Automate a small app you control, such as an authenticated task tracker. Target 10–15 tests covering login, logged-out access, a critical end-to-end workflow, validation, API-assisted setup, and a mocked service failure. Keep a smoke subset, add an auth setup project and selective fixtures, and document the suite and test data.</p>
+<p><strong>Migrate.</strong> Pick three existing Selenium cases: a critical happy path, a timing-sensitive workflow, and a data-heavy case. Record the behavior each proves and its current CI runtime or observed flake history if available. Rewrite each with Playwright locators, assertions, fixtures, and API setup where appropriate. Run the same scenarios through both suites and compare equivalent configurations, coverage, failure evidence, and timing across several runs. Record what your team needs to see before retiring the pilot cases.</p>
+<ul class="checklist">
+<li><label><input id="week-8-complete" type="checkbox" disabled data-week="week-8"><span><strong>Exit check.</strong> A teammate can follow the README from a clean checkout, run the smoke suite, observe it passing in CI, and diagnose a seeded failure from artifacts. Your migration notes cover the three cases and the adoption decision.</span></label></li>
+</ul>
+<p><a href="https://playwright.dev/docs/best-practices">Best practices</a>, <a href="https://playwright.dev/docs/test-configuration">Test configuration</a></p>
+</section>
+
+<section aria-labelledby="capstone-acceptance-checklist">
+<h2 id="capstone-acceptance-checklist">Capstone acceptance checklist</h2>
+<ul class="checklist">
+<li><label><input id="capstone-acceptance-checklist-1" type="checkbox" disabled><span>The README gives installation, local run, browser selection, and debugging commands.</span></label></li>
+<li><label><input id="capstone-acceptance-checklist-2" type="checkbox" disabled><span>Every critical test has an assertion that would fail if the expected behavior broke.</span></label></li>
+<li><label><input id="capstone-acceptance-checklist-3" type="checkbox" disabled><span>Tests run independently and in parallel. Data creation and teardown are scoped to the cases that own them.</span></label></li>
+<li><label><input id="capstone-acceptance-checklist-4" type="checkbox" disabled><span>Authentication files are ignored by Git and CI obtains credentials from its secret store.</span></label></li>
+<li><label><input id="capstone-acceptance-checklist-5" type="checkbox" disabled><span>Real integration and mocked failure cases each show which behavior they cover.</span></label></li>
+<li><label><input id="capstone-acceptance-checklist-6" type="checkbox" disabled><span>The smoke suite runs in pull-request CI, with downloadable reports and traces on failures.</span></label></li>
+<li><label><input id="capstone-acceptance-checklist-7" type="checkbox" disabled><span>Migration notes compare equivalent checks and include evidence from the pilot runs.</span></label></li>
+</ul>
+</section>
+
+<section aria-labelledby="after-the-core-path">
+<h2 id="after-the-core-path">After the core path</h2>
+<div class="table-scroll" role="region" aria-labelledby="after-the-core-path" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Hands-on extension</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Accessibility</td>
+<td>Scan the task editor with axe and pair the results with a manual keyboard check. <a href="https://playwright.dev/docs/accessibility-testing">Accessibility testing</a></td>
+</tr>
+<tr>
+<td>Visual regression</td>
+<td>Add one screenshot assertion for a stable view and review the diff in the same environment used to create the baseline. <a href="https://playwright.dev/docs/test-snapshots">Visual comparisons</a></td>
+</tr>
+<tr>
+<td>Time-sensitive UI</td>
+<td>Use the Playwright clock to test a reminder or expiry boundary without waiting for wall-clock time. <a href="https://playwright.dev/docs/clock">Clock</a></td>
+</tr>
+<tr>
+<td>Type checking</td>
+<td>Add a <code>tsconfig.json</code> for your test sources and run the TypeScript compiler separately in CI with <code>npx tsc --noEmit</code>. <a href="https://playwright.dev/docs/test-typescript">TypeScript</a></td>
+</tr>
+</tbody></table>
+</div>
+</section>
+  </main>
+</div>
+<script>
+  const checkboxes = [...document.querySelectorAll('main input[type="checkbox"]')];
+  const weeklyChecks = checkboxes.filter(checkbox => checkbox.dataset.week);
+  const progress = document.querySelector('#weekly-progress');
+  const status = document.querySelector('#progress-status');
+  const storageStatus = document.querySelector('#storage-status');
+  const storageKey = 'playwright-learning-roadmap.progress.v1';
+
+  function updateProgress() {
+    const completedWeeks = weeklyChecks.filter(checkbox => checkbox.checked).length;
+    progress.value = completedWeeks;
+    status.textContent = completedWeeks + ' of ' + weeklyChecks.length + ' weeks complete';
+  }
+
+  const completedIds = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (Array.isArray(saved)) {
+      for (const id of saved) completedIds.add(id);
+    }
+  } catch {
+    storageStatus.hidden = false;
+  }
+
+  for (const checkbox of checkboxes) {
+    checkbox.checked = completedIds.has(checkbox.id);
+    checkbox.disabled = false;
+    checkbox.addEventListener('change', () => {
+      updateProgress();
+      try {
+        const checkedIds = checkboxes.filter(item => item.checked).map(item => item.id);
+        localStorage.setItem(storageKey, JSON.stringify(checkedIds));
+      } catch {
+        storageStatus.hidden = false;
+      }
+    });
+  }
+
+  progress.max = weeklyChecks.length;
+  updateProgress();
+  document.querySelector('.progress-card').hidden = false;
+  const printButton = document.querySelector('#print-roadmap');
+  printButton.hidden = false;
+  printButton.addEventListener('click', () => window.print());
+</script>
+</body>
+</html>
